@@ -13,3 +13,7 @@ See [TASTER.md](TASTER.md) for what is included and what requires a license.
 
 Full source: available by request.  
 Contact: jadesileywinditt@gmail.com
+
+## Release Date
+
+Prototype release scheduled for January 1, 2027.
