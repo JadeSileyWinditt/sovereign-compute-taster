@@ -10,4 +10,4 @@ bash chaos_tests/run_all_chaos.sh
 echo ""
 echo "=== Done ==="
 echo "Full dual-ledger and production source available under license."
-echo "Contact: jadesileywinditt@gmail.com"
+echo "Contact: jadeavsileywinditt@gmail.com"

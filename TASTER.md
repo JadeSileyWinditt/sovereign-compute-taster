@@ -17,6 +17,6 @@ bash setup_and_run.sh
 Full dual-ledger isolation, causal checks, production transport, and the complete framework.
 Those are available under a paid source license.
 
-Contact: jadesileywinditt@gmail.com
+Contact: jadeavsileywinditt@gmail.com
 
 Authorship only. No commercial use of this taster without a license.
