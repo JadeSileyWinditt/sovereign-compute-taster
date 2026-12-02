@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 set -e
 cd "$(dirname "$0")/.."
+PY=${PY:-$(command -v python3 || command -v python)}
+if [ -z "$PY" ]; then
+  echo "python3 or python is required" >&2
+  exit 1
+fi
 echo "=== Chaos: packet drops ==="
-python -c "
+"$PY" -c "
 from transport import LoopbackTransport
 t = LoopbackTransport(port=9710, drop_rate=0.5)
 sent = 10
