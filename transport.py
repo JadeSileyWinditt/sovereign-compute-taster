@@ -13,11 +13,11 @@ class LoopbackTransport:
         self.drop_rate = drop_rate
         self.delay_sec = delay_sec
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         self.sock.bind(("127.0.0.1", port))
+        self.port = self.sock.getsockname()[1]  # resolves port=0 to the ephemeral port
         self.sock.settimeout(0.5)
 
-    def send(self, payload: dict, dest_port: int = None) -> bool:
+    def send(self, payload: dict, dest_port: Optional[int] = None) -> bool:
         if random.random() < self.drop_rate:
             return False
         if self.delay_sec > 0:
@@ -40,7 +40,7 @@ class LoopbackTransport:
 
 if __name__ == "__main__":
     print("=== UDP Loopback (taster) ===")
-    t = LoopbackTransport(port=9701, drop_rate=0.3, delay_sec=0.05)
+    t = LoopbackTransport(port=0, drop_rate=0.3, delay_sec=0.05)
     sent = sum(1 for i in range(5) if t.send({"seq": i}))
     received = sum(1 for _ in range(sent) if t.recv(0.5))
     print(f"Sent (not dropped): {sent}  Received: {received}")
