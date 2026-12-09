@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img" aria-labelledby="t d">
   <title id="t">Sovereign Compute</title>
-  <desc id="d">High-level flow: a job is placed k-of-n onto T0, T1 and T2 nodes; a kill or drop is followed by delay-tolerant resume. The taster uses a UDP loopback with drop and delay. Paid source keeps dual-ledger isolation, causal checks and production transport.</desc>
+  <desc id="d">High-level flow: a job is placed k-of-n onto T0, T1 and T2 nodes; a kill or drop is followed by resume on the surviving nodes. The taster uses a UDP loopback with simulated drops. Paid source keeps dual-ledger isolation, causal checks and production transport.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto">
       <path d="M0,0 L10,4 L0,8 Z" fill="#a88b4a"/>
