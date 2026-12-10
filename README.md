@@ -2,7 +2,7 @@
 
 **Jobs keep running when nodes disappear and packets drop.**
 
-![Architecture diagram for Sovereign Compute: a job is placed k-of-n onto T0, T1 and T2 nodes; a kill or drop is followed by delay-tolerant resume. The taster uses a UDP loopback with drop and delay. Paid source keeps dual-ledger isolation, causal checks and production transport.](docs/sovereign-compute.svg)
+![Architecture diagram for Sovereign Compute: a job is placed k-of-n onto T0, T1 and T2 nodes; a kill or drop is followed by resume on the surviving nodes. The taster uses a UDP loopback with simulated drops. Paid source keeps dual-ledger isolation, causal checks and production transport.](docs/sovereign-compute.svg)
 
 One command:
 ```bash
