@@ -17,7 +17,7 @@ pytest -q
 ## What this shows
 - k-of-n placement
 - a node kill, with a check of whether at least k nodes survive
-- resume on the surviving nodes (the job stalls if fewer than k remain)
+- resume on the surviving nodes after a delay, accepted only within an allowed window after submission (one hour by default; the job stalls if fewer than k remain)
 - packet drops simulated at the sender over a real UDP loopback socket (seeded, so the run is reproducible)
 - state that survives restart
 

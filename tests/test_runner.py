@@ -27,7 +27,46 @@ def test_resume_drops_dead_nodes(tmp_path):
     res = r.submit("job", k=2, n=3)
     r.kill("a")
     out = r.resume(res["q_commitment"])
-    assert out == {"status": "resumed", "placed_on": ["b", "c"]}
+    assert out["status"] == "resumed"
+    assert out["placed_on"] == ["b", "c"]
+
+
+class FakeClock:
+    def __init__(self, t=1_000_000.0):
+        self.t = t
+
+    def __call__(self):
+        return self.t
+
+
+def test_resume_after_delay_across_restart(tmp_path):
+    path = str(tmp_path / "s.json")
+    clock = FakeClock()
+    r = TasterRunner(path, clock=clock)
+    for n in ("a", "b", "c"):
+        r.add_node(n)
+    q = r.submit("job", k=2, n=3)["q_commitment"]
+    r.kill("a")
+    clock.t += 45 * 60                       # 45 minutes later, after a restart
+    out = TasterRunner(path, clock=clock).resume(q, max_delay_sec=3600)
+    assert out["status"] == "resumed"
+    assert out["placed_on"] == ["b", "c"]
+    assert out["delay_sec"] == 45 * 60
+
+
+def test_resume_refused_outside_allowed_delay(tmp_path):
+    path = str(tmp_path / "s.json")
+    clock = FakeClock()
+    r = TasterRunner(path, clock=clock)
+    for n in ("a", "b", "c"):
+        r.add_node(n)
+    q = r.submit("job", k=2, n=3)["q_commitment"]
+    clock.t += 3600.001
+    out = r.resume(q, max_delay_sec=3600)
+    assert out["status"] == "failed"
+    assert TasterRunner(path, clock=clock).jobs[q]["status"] == "expired"
+    clock.t -= 7200                          # clock moved before the submission
+    assert r.resume(q)["status"] == "failed"
 
 
 def test_state_survives_restart(tmp_path):
