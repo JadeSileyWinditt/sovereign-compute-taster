@@ -13,6 +13,7 @@ See [TASTER.md](TASTER.md) for what is included and what requires a license.
 
 Full source: available by request.  
 Contact: jadeavsileywinditt@gmail.com
+Commercial evaluation and source licensing: [COMMERCIAL.md](COMMERCIAL.md)
 
 ## Release Date
 
