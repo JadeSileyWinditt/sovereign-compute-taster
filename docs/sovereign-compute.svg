@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" role="img" aria-labelledby="t d">
   <title id="t">Sovereign Compute</title>
-  <desc id="d">High-level flow: a job is placed k-of-n onto T0, T1 and T2 nodes; a kill or drop is followed by delay-tolerant resume. The taster uses a UDP loopback with drop and delay. Paid source keeps dual-ledger isolation, causal checks and production transport.</desc>
+  <desc id="d">High-level flow: a job is placed k-of-n onto T0, T1 and T2 nodes; a kill or drop is followed by resume on the surviving nodes. The taster uses a UDP loopback with simulated drops. Paid source keeps dual-ledger isolation, causal checks and production transport.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="6" orient="auto">
       <path d="M0,0 L10,4 L0,8 Z" fill="#a88b4a"/>
@@ -75,17 +75,17 @@
   <line x1="556.0" y1="112.0" x2="592.0" y2="112.0" stroke="#a88b4a" stroke-width="1.25" marker-end="url(#arrow)"/>
   <path d="M606.0,70.0 H762.0 L772.0,80.0 V144.0 L762.0,154.0 H606.0 L596.0,144.0 V80.0 Z" fill="url(#panelGrad)" stroke="#a88b4a" stroke-width="1.25"/>
   <text x="684.0" y="101.9" text-anchor="middle" fill="#f4f1ea" font-family="system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif" font-size="13" font-weight="600" letter-spacing="0.06em">Kill / drop</text>
-  <text x="684.0" y="117.9" text-anchor="middle" fill="#e3d2a8" font-family="system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif" font-size="11" letter-spacing="0.04em">then resume after delay</text>
+  <text x="684.0" y="117.9" text-anchor="middle" fill="#e3d2a8" font-family="system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif" font-size="11" letter-spacing="0.04em">then resume on survivors</text>
 
   <path d="M182.0,200.0 H422.0 L432.0,210.0 V260.0 L422.0,270.0 H182.0 L172.0,260.0 V210.0 Z" fill="url(#panelGrad)" stroke="#a88b4a" stroke-width="1.25"/>
   <text x="302.0" y="226.6" text-anchor="middle" fill="#f4f1ea" font-family="system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif" font-size="13" font-weight="600" letter-spacing="0.06em">UDP loopback</text>
-  <text x="302.0" y="242.6" text-anchor="middle" fill="#e3d2a8" font-family="system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif" font-size="11" letter-spacing="0.04em">drop  ·  delay  ·  restart-safe state</text>
+  <text x="302.0" y="242.6" text-anchor="middle" fill="#e3d2a8" font-family="system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif" font-size="11" letter-spacing="0.04em">simulated drop  ·  restart-safe state</text>
   <line x1="242.0" y1="144.0" x2="242.0" y2="196.0" stroke="#a88b4a" stroke-width="1.25" marker-end="url(#arrow)"/>
 
   <path d="M480.0,190.0 H760.0 L772.0,202.0 V268.0 L760.0,280.0 H480.0 L468.0,268.0 V202.0 Z" fill="#0a0908" stroke="#b8975a" stroke-width="1.25"/>
   <text x="620.0" y="239.0" text-anchor="middle" fill="#f4f1ea" font-family="system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif" font-size="13" font-weight="600" letter-spacing="0.06em">Paid source keeps</text>
   <text x="620.0" y="262.0" text-anchor="middle" fill="#e3d2a8" font-family="system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" letter-spacing="0.02em">dual-ledger isolation  ·  causal checks  ·  production transport</text>
 
-  <text x="28.0" y="310.0" text-anchor="start" fill="#b9b3a8" font-family="system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" letter-spacing="0.02em">Taster shows placement, kill, resume after delay, packet drops, and state that survives restart.</text>
+  <text x="28.0" y="310.0" text-anchor="start" fill="#b9b3a8" font-family="system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" letter-spacing="0.02em">Taster shows placement, kill, resume on surviving nodes, simulated packet drops, and state that survives restart.</text>
 
 </svg>
